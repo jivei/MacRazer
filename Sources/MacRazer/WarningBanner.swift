@@ -17,8 +17,8 @@ struct WarningBanner: View {
                 .font(.system(size: 20, weight: .semibold))
                 .accessibilityLabel("Warning")
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 12, weight: .semibold))
-                Text(detail)
+                Text(LocalizedStringKey(title)).font(.system(size: 12, weight: .semibold))
+                Text(LocalizedStringKey(detail))
                     .font(.system(size: 11)).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

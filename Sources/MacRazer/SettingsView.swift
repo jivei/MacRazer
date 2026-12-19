@@ -159,7 +159,7 @@ struct SettingsView: View {
         } label: {
             HStack(spacing: 9) {
                 iconChip(item.symbol, tint: item.tint, size: 22)
-                Text(item.title).font(.system(size: 13))
+                Text(LocalizedStringKey(item.title)).font(.system(size: 13))
                 Spacer(minLength: 0)
                 // Same signal as the dot on the menu bar icon, on the page that can act on it.
                 // Only while there's something to do: once an install starts, the footer
@@ -306,7 +306,7 @@ struct SettingsView: View {
 
     private var detail: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(shownPane.title)
+            Text(LocalizedStringKey(shownPane.title))
                 .font(.system(size: 20, weight: .semibold))
                 .frame(height: Self.titleBarHeight, alignment: .bottom)
                 .padding(.horizontal, 28)
@@ -381,6 +381,8 @@ struct SettingsView: View {
     @ViewBuilder private var appearancePage: some View {
         settingsGroup {
             themeRow
+            rowDivider
+            languageRow
             rowDivider
             glassRow
             rowDivider
@@ -517,7 +519,7 @@ struct SettingsView: View {
             ForEach(PopoverTheme.allCases) { theme in
                 let on = appearance.theme == theme
                 Button { appearance.theme = theme } label: {
-                    Text(theme.title)
+                    Text(LocalizedStringKey(theme.title))
                         .font(.system(size: 12))
                         .foregroundStyle(on ? Color.primary : Color.primary.opacity(0.75))
                         .padding(.horizontal, 10)
@@ -535,6 +537,31 @@ struct SettingsView: View {
         .fixedSize()
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Theme")
+    }
+
+    /// Interface language: follow the system, Simplified Chinese, or English.
+    /// Stored in AppleLanguages; takes effect on the next launch.
+    private var languageRow: some View {
+        HStack(alignment: .center, spacing: 12) {
+            iconChip("globe", tint: Color(nsColor: .systemBlue))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Language").font(.system(size: 13, weight: .medium))
+                sectionNote("Restart MacRazer to apply the language change.")
+            }
+            Spacer(minLength: 8)
+            Picker("", selection: Binding(
+                get: { AppLanguage.current },
+                set: { $0.apply() }
+            )) {
+                Text("Follow System").tag(AppLanguage.system)
+                Text("简体中文").tag(AppLanguage.zhHans)
+                Text("English").tag(AppLanguage.en)
+            }
+            .labelsHidden()
+            .fixedSize()
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
     }
 
     private var glassRow: some View {
@@ -719,7 +746,7 @@ struct SettingsView: View {
                                               @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             if let heading {
-                Text(heading.uppercased())
+                Text(LocalizedStringKey(heading.uppercased()))
                     .font(.system(size: 10.5, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .kerning(0.5)
@@ -758,7 +785,7 @@ struct SettingsView: View {
         HStack(alignment: .top, spacing: 12) {
             iconChip(symbol, tint: tint)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13, weight: .medium))
+                Text(LocalizedStringKey(title)).font(.system(size: 13, weight: .medium))
                 sectionNote(detail)
                 extra()
             }
@@ -774,5 +801,30 @@ struct SettingsView: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .opacity(enabled ? 1 : 0.55)
+    }
+}
+
+
+/// The interface language override, stored the standard macOS way (AppleLanguages),
+/// so SwiftUI and AppKit both pick it up from the main bundle's .lproj folders.
+enum AppLanguage: String, CaseIterable {
+    case system
+    case zhHans = "zh-Hans"
+    case en
+
+    static var current: AppLanguage {
+        guard let langs = UserDefaults.standard.stringArray(forKey: "AppleLanguages"),
+              let first = langs.first else { return .system }
+        if first.hasPrefix("zh") { return .zhHans }
+        if first.hasPrefix("en") { return .en }
+        return .system
+    }
+
+    func apply() {
+        if self == .system {
+            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+        } else {
+            UserDefaults.standard.set([rawValue], forKey: "AppleLanguages")
+        }
     }
 }

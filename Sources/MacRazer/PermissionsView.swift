@@ -69,7 +69,7 @@ struct PermissionsView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Text(title).font(.system(size: 13, weight: .semibold))
+                Text(LocalizedStringKey(title)).font(.system(size: 13, weight: .semibold))
                 if !required {
                     Text("Optional")
                         .font(.system(size: 10, weight: .medium))

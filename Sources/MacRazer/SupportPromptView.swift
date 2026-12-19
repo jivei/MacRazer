@@ -281,7 +281,7 @@ struct SupportPromptView: View {
             }
             .frame(width: 56, height: 56)
             VStack(alignment: .leading, spacing: 4) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.system(size: 20, weight: .semibold))
                 HStack(spacing: 6) {
                     Text(mouse.name).font(.system(size: 12)).foregroundStyle(.secondary)
@@ -354,9 +354,9 @@ struct SupportPromptView: View {
                 .background(Circle().fill(current ? Color.razerGreen : Color.clear))
                 .overlay(Circle().strokeBorder(current ? Color.clear : Color.secondary.opacity(0.5), lineWidth: 1.5))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 13, weight: .semibold))
+                Text(LocalizedStringKey(title)).font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(current ? .primary : .secondary)
-                Text(detail).font(.system(size: 11.5)).foregroundStyle(.secondary)
+                Text(LocalizedStringKey(detail)).font(.system(size: 11.5)).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)

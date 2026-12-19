@@ -2049,7 +2049,7 @@ struct PopoverView: View {
                 .foregroundStyle(tint)
                 .frame(width: 22, height: 22)
                 .background(tint.opacity(0.22), in: RoundedRectangle(cornerRadius: 6))
-            Text(title).font(.system(size: 12, weight: .medium))
+            Text(LocalizedStringKey(title)).font(.system(size: 12, weight: .medium))
             Spacer(minLength: 6)
             Text(value)
                 .font(.system(size: 11.5)).monospacedDigit()

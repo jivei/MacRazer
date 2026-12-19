@@ -58,7 +58,7 @@ struct ClickableDisclosure<Content: View>: View {
         DisclosureGroup(isExpanded: $expanded) {
             content
         } label: {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .contentShape(Rectangle())
                 .onTapGesture { withAnimation { expanded.toggle() } }
         }

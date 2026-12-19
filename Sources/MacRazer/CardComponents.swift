@@ -45,7 +45,7 @@ func titledSection<Content: View>(_ title: String, @ViewBuilder _ content: () ->
 /// `titledSection`: the two windows had grown separate copies, one of them named `body`, which
 /// shadows the `View` requirement it sat next to.
 func sectionNote(_ text: String, color: Color = .secondary) -> some View {
-    Text(text)
+    Text(LocalizedStringKey(text))
         .font(.system(size: 11.5))
         .foregroundStyle(color)
         .fixedSize(horizontal: false, vertical: true)

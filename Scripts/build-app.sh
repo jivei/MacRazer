@@ -49,6 +49,8 @@ if [ "${MACRAZER_RELEASE_BUILD:-0}" != "1" ]; then
     echo "▸ Version ${PLAIN_VERSION}-dev (a release build comes from Scripts/release.sh)"
 fi
 [ -f Packaging/AppIcon.icns ] && cp Packaging/AppIcon.icns "${APP}/Contents/Resources/AppIcon.icns"
+# Localizations (English + Simplified Chinese), read by SwiftUI/AppKit from the main bundle.
+cp -R Packaging/en.lproj Packaging/zh-Hans.lproj "${APP}/Contents/Resources/"
 
 # The Worker behind Send and the usage stats. Its address comes from DOMAIN in the private
 # settings file the Worker's README sets up (SorcRR/macrazer-worker, private), never from the repository, so a build from anyone

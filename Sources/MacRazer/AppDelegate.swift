@@ -627,7 +627,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, UNU
 
         // First, where macOS puts About in an app menu — above the device header, which is a
         // title for the items below it rather than an item itself.
-        let about = NSMenuItem(title: "About MacRazer", action: #selector(openAbout), keyEquivalent: "")
+        let about = NSMenuItem(title: NSLocalizedString("About MacRazer", comment: ""), action: #selector(openAbout), keyEquivalent: "")
         about.target = self
         menu.addItem(about)
         menu.addItem(.separator())
@@ -637,15 +637,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, UNU
         menu.addItem(status)
         menu.addItem(.separator())
 
-        let open = NSMenuItem(title: "Open Controls", action: #selector(togglePopover), keyEquivalent: "")
+        let open = NSMenuItem(title: NSLocalizedString("Open Controls", comment: ""), action: #selector(togglePopover), keyEquivalent: "")
         open.target = self
         menu.addItem(open)
 
-        let refresh = NSMenuItem(title: "Refresh Now", action: #selector(refreshNow), keyEquivalent: "r")
+        let refresh = NSMenuItem(title: NSLocalizedString("Refresh Now", comment: ""), action: #selector(refreshNow), keyEquivalent: "r")
         refresh.target = self
         menu.addItem(refresh)
 
-        let configure = NSMenuItem(title: "Configure Buttons…", action: #selector(openRemap), keyEquivalent: "")
+        let configure = NSMenuItem(title: NSLocalizedString("Configure Buttons…", comment: ""), action: #selector(openRemap), keyEquivalent: "")
         configure.target = self
         configure.isEnabled = controller.connected // remapping is for a connected mouse
         menu.addItem(configure)
@@ -656,40 +656,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, UNU
         // missing Input Monitoring can still reach the screen that asks for it, and a mouse
         // MacRazer can't control on Bluetooth can still be tested there.
         let verified = controller.connected && controller.deviceSupported
-        let test = NSMenuItem(title: verified ? "Test This Mouse…" : "Help Support This Mouse…",
+        let test = NSMenuItem(title: verified ? NSLocalizedString("Test This Mouse…", comment: "") : NSLocalizedString("Help Support This Mouse…", comment: ""),
                               action: #selector(openDeviceTest), keyEquivalent: "")
         test.target = self
         test.isEnabled = controller.connected || DeviceTestModel.razerMousePresent
             || HIDDevice.bluetoothRazerMouse() != nil
         menu.addItem(test)
 
-        let setup = NSMenuItem(title: "Setup & Permissions…", action: #selector(openPermissions), keyEquivalent: "")
+        let setup = NSMenuItem(title: NSLocalizedString("Setup & Permissions…", comment: ""), action: #selector(openPermissions), keyEquivalent: "")
         setup.target = self
         menu.addItem(setup)
 
-        let settings = NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
+        let settings = NSMenuItem(title: NSLocalizedString("Settings…", comment: ""), action: #selector(openSettings), keyEquivalent: ",")
         settings.target = self
         menu.addItem(settings)
 
         // The background check runs every few hours; this is the way to ask for one now, and it
         // also un-dismisses a version the user waved away earlier.
-        let update = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        let update = NSMenuItem(title: NSLocalizedString("Check for Updates…", comment: ""), action: #selector(checkForUpdates), keyEquivalent: "")
         update.target = self
         menu.addItem(update)
 
         // Always there: a problem worth reporting is often that no mouse shows up.
-        let report = NSMenuItem(title: "Report an Issue…", action: #selector(openIssueReport), keyEquivalent: "")
+        let report = NSMenuItem(title: NSLocalizedString("Report an Issue…", comment: ""), action: #selector(openIssueReport), keyEquivalent: "")
         report.target = self
         menu.addItem(report)
 
         menu.addItem(.separator())
 
-        let tip = NSMenuItem(title: "Leave a Tip…", action: #selector(openTip), keyEquivalent: "")
+        let tip = NSMenuItem(title: NSLocalizedString("Leave a Tip…", comment: ""), action: #selector(openTip), keyEquivalent: "")
         tip.target = self
         tip.image = NSImage(systemSymbolName: "heart", accessibilityDescription: nil)
         menu.addItem(tip)
 
-        let quit = NSMenuItem(title: "Quit MacRazer", action: #selector(quit), keyEquivalent: "q")
+        let quit = NSMenuItem(title: NSLocalizedString("Quit MacRazer", comment: ""), action: #selector(quit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
 

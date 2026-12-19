@@ -1038,7 +1038,7 @@ struct DeviceTestView: View {
     /// A green footer button that moves on: the title, then a chevron.
     private func nextLabel(_ title: String) -> some View {
         HStack(spacing: 5) {
-            Text(title)
+            Text(LocalizedStringKey(title))
             Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).accessibilityHidden(true)
         }
     }
